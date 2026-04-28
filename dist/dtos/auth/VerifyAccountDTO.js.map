@@ -1,0 +1,1 @@
+{"version":3,"file":"VerifyAccountDTO.js","sourceRoot":"","sources":["../../../src/dtos/auth/VerifyAccountDTO.ts"],"names":[],"mappings":";;;AAAA,6BAAwB;AAEX,QAAA,mBAAmB,GAAG,OAAC,CAAC,MAAM,CAAC;IAC1C,KAAK,EAAE,OAAC,CAAC,MAAM,EAAE,CAAC,KAAK,EAAE;IACzB,GAAG,EAAE,OAAC,CAAC,MAAM,EAAE,CAAC,KAAK,CAAC,SAAS,CAAC;CACjC,CAAC,CAAC"}

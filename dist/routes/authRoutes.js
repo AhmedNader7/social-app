@@ -1,0 +1,21 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.authRouter = void 0;
+const express_1 = require("express");
+const AuthController_1 = require("../controllers/AuthController");
+const ForgotPasswordDTO_1 = require("../dtos/auth/ForgotPasswordDTO");
+const LoginDTO_1 = require("../dtos/auth/LoginDTO");
+const RegisterUserDTO_1 = require("../dtos/auth/RegisterUserDTO");
+const ResendOtpDTO_1 = require("../dtos/auth/ResendOtpDTO");
+const ResetPasswordDTO_1 = require("../dtos/auth/ResetPasswordDTO");
+const VerifyAccountDTO_1 = require("../dtos/auth/VerifyAccountDTO");
+const validateRequest_1 = require("../middleware/validateRequest");
+const router = (0, express_1.Router)();
+exports.authRouter = router;
+router.post("/login", (0, validateRequest_1.validateRequestBody)(LoginDTO_1.loginSchema), AuthController_1.login);
+router.post("/register", (0, validateRequest_1.validateRequestBody)(RegisterUserDTO_1.registerUserSchema), AuthController_1.register);
+router.post("/verify", (0, validateRequest_1.validateRequestBody)(VerifyAccountDTO_1.verifyAccountSchema), AuthController_1.verifyAccount);
+router.post("/resend-otp", (0, validateRequest_1.validateRequestBody)(ResendOtpDTO_1.resendOtpSchema), AuthController_1.resendOtp);
+router.post("/forgot-password", (0, validateRequest_1.validateRequestBody)(ForgotPasswordDTO_1.forgotPasswordSchema), AuthController_1.forgotPassword);
+router.post("/reset-password", (0, validateRequest_1.validateRequestBody)(ResetPasswordDTO_1.resetPasswordSchema), AuthController_1.resetPassword);
+//# sourceMappingURL=authRoutes.js.map
