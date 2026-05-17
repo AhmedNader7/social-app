@@ -3,6 +3,7 @@ import { type CommentDocument } from "../models/Comment";
 import { CommentRepository } from "../repositories/CommentRepository";
 import { PostRepository } from "../repositories/PostRepository";
 import { AppError } from "../utils/AppError";
+import { notificationService } from "./NotificationService";
 
 type CreateCommentInput = {
   postId: string;
@@ -69,12 +70,24 @@ export class CommentService {
       parentComment = parentObjectId;
     }
 
-    return this.commentRepository.create({
+    const comment = await this.commentRepository.create({
       post: postObjectId,
       author: authorObjectId,
       content: input.content,
       parentComment: parentComment ?? undefined,
     });
+
+    if (post.author.toString() !== authorObjectId.toString()) {
+      await notificationService.createNotification({
+        recipientId: post.author.toString(),
+        senderId: authorObjectId.toString(),
+        type: "COMMENT",
+        entityId: comment.id,
+        entityType: "Comment",
+      });
+    }
+
+    return comment;
   }
 
   async getComments(postId: string): Promise<CommentDocument[]> {

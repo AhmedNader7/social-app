@@ -37,3 +37,21 @@ export const validateRequestParams =
       return next(error);
     }
   };
+
+export const validateRequestQuery =
+  (schema: ZodTypeAny) =>
+  (req: Request, _res: Response, next: NextFunction) => {
+    try {
+      const parsed = schema.parse(req.query);
+      req.query = parsed;
+      next();
+    } catch (error) {
+      if (error instanceof ZodError) {
+        return next(
+          new AppError("Invalid request query", 400, "VALIDATION_ERROR"),
+        );
+      }
+
+      return next(error);
+    }
+  };
